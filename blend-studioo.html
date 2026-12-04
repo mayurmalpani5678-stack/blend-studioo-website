@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blend Studioo — Luxury Unisex Salon in Baner, Pune | Hair, Skin, Nails & Grooming</title>
+  <meta name="description" content="Blend Studioo is a luxury unisex beauty salon in Baner, Pune offering precision hair styling, Korean Hair Spa, advanced skin rituals, nail artistry, and grooming." />
+
+  <!-- Google Fonts: Salon Editorial Serif + Refined Geometric Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Brand Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              DEFAULT: '#F7F4EE',
+              warm: '#EFEAE0',
+              card: '#FCFBF8',
+            },
+            forest: {
+              DEFAULT: '#1B3329',
+              light: '#27483A',
+              deep: '#12241C',
+            },
+            sage: {
+              DEFAULT: '#5E7563',
+              muted: '#8DA091',
+            },
+            brass: {
+              DEFAULT: '#B89655',
+              light: '#D4BA82',
+              dark: '#8E6F36',
+            },
+            ink: {
+              DEFAULT: '#1A1E1B',
+              muted: '#575E58',
+              subtle: '#8A918B',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            paper: '0 1px 2px rgba(27, 51, 41, 0.04), 0 12px 32px -12px rgba(27, 51, 41, 0.08)',
+            'paper-hover': '0 4px 12px rgba(27, 51, 41, 0.06), 0 20px 44px -16px rgba(27, 51, 41, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Tactile Fine Cotton Paper Base */
+    body {
+      background-color: #F7F4EE;
+      color: #1A1E1B;
+      font-feature-settings: "kern" 1, "liga" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Procedural Paper Grain Overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Hairline Editorial Borders */
+    .hairline {
+      border-color: rgba(27, 51, 41, 0.13);
+    }
+
+    /* Blend Studioo Signature Fluted Green Wall Texture */
+    .fluted-forest {
+      background-color: #1B3329;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.035) 0px,
+        rgba(255, 255, 255, 0.035) 1px,
+        transparent 1px,
+        transparent 22px,
+        rgba(0, 0, 0, 0.18) 22px,
+        rgba(0, 0, 0, 0.18) 24px
+      );
+      box-shadow: inset 0 0 70px rgba(212, 186, 130, 0.12);
+    }
+
+    /* Architectural Backlit Warm Edge Glow */
+    .backlit-frame {
+      box-shadow: -14px 0 38px -12px rgba(212, 186, 130, 0.42),
+                   14px 0 38px -12px rgba(212, 186, 130, 0.42);
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Accordion Animation */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Subtle Marquee for Brands / Values */
+    @keyframes slowScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: slowScroll 34s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Editorial Image Hover */
+    .editorial-img {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .editorial-img {
+      transform: scale(1.04);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F7F4EE; }
+    ::-webkit-scrollbar-thumb { background: #C7C1B5; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #1B3329; }
+  </style>
+</head>
+<body class="font-sans selection:bg-forest selection:text-paper overflow-x-hidden">
+
+  <!-- Procedural Paper Texture Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Reading Progress Hairline -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-brass z-50 transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Top Utility Strip -->
+  <div class="bg-forest text-paper/90 text-[11px] tracking-[0.14em] uppercase border-b border-brass/20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brass-light"></i>
+          <span>Baner, Pune &middot; Pancard Club Rd</span>
+        </span>
+        <span class="hidden sm:inline text-brass/40">|</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-brass-light"></i>
+          <span>Open Daily 10:00 AM – 9:00 PM</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:180041204472" class="inline-flex items-center gap-1.5 hover:text-brass-light transition-colors">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-brass-light"></i>
+          <span>1800 4120 4472</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header id="navbar" class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b hairline transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-forest border border-brass/70 flex items-center justify-center shadow-sm group-hover:bg-forest-light transition-colors">
+          <span class="font-serif text-brass-light text-lg tracking-wider">BS</span>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-serif text-2xl font-medium tracking-[0.06em] text-forest uppercase">Blend Studioo</span>
+          <span class="block text-[9.5px] uppercase tracking-[0.26em] text-ink-muted">Hair &bull; Skin &bull; Nails &bull; Grooming</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-9 text-[13px] tracking-[0.12em] uppercase text-ink-muted font-medium">
+        <a href="#philosophy" class="hover:text-forest transition-colors">Philosophy</a>
+        <a href="#services" class="hover:text-forest transition-colors">Menu</a>
+        <a href="#rituals" class="hover:text-forest transition-colors">Signature Rituals</a>
+        <a href="#reviews" class="hover:text-forest transition-colors">Reviews</a>
+        <a href="#visit" class="hover:text-forest transition-colors">Visit</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 bg-forest text-paper px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium hover:bg-forest-light transition-all border border-forest">
+          <span>Book Chair</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-brass-light"></i>
+        </button>
+
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 border hairline text-forest hover:bg-paper-warm transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-paper-card border-b hairline px-6 py-6 space-y-4">
+      <div class="flex flex-col space-y-3 text-sm uppercase tracking-[0.15em] text-ink">
+        <a href="#philosophy" class="mobile-link py-1.5 border-b hairline">Philosophy</a>
+        <a href="#services" class="mobile-link py-1.5 border-b hairline">Service Menu</a>
+        <a href="#rituals" class="mobile-link py-1.5 border-b hairline">Signature Rituals</a>
+        <a href="#reviews" class="mobile-link py-1.5 border-b hairline">Client Stories</a>
+        <a href="#visit" class="mobile-link py-1.5 border-b hairline">Visit Baner Studio</a>
+      </div>
+      <button onclick="openBookingModal()" class="w-full bg-forest text-paper py-3.5 text-xs uppercase tracking-[0.18em] font-medium">
+        Reserve an Appointment
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 border-b hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Editorial Column -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Verified Google Rating Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-paper-card border hairline shadow-paper">
+            <span class="flex items-center text-brass">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass text-brass"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass text-brass"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass text-brass"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass text-brass"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass text-brass"></i>
+            </span>
+            <span class="text-xs font-medium text-forest">4.9</span>
+            <span class="text-[11px] text-ink-muted tracking-wide">&middot; 215+ Verified Google Reviews in Pune</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[68px] leading-[1.03] font-normal text-forest tracking-[-0.015em]">
+            Not just a salon.<br />
+            <span class="italic text-brass-dark font-normal">A quiet luxury</span> escape.
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl font-light">
+            Step off Pancard Club Road into a calm sanctuary crafted for intentional hair artistry, Korean scalp rituals, radiant skincare, and tailored grooming—beginning always with a one-on-one consultation.
+          </p>
+
+          <!-- Primary Actions -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button onclick="openBookingModal()" class="inline-flex items-center gap-3 bg-forest text-paper px-7 py-4 text-xs uppercase tracking-[0.18em] font-medium hover:bg-forest-light transition-all shadow-paper">
+              <span>Reserve Your Experience</span>
+              <i data-lucide="calendar" class="w-4 h-4 text-brass-light"></i>
+            </button>
+
+            <a href="#services" class="inline-flex items-center gap-2.5 px-7 py-4 bg-paper-card border hairline text-forest text-xs uppercase tracking-[0.18em] font-medium hover:border-forest transition-colors">
+              <span>Explore Menu</span>
+              <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Editorial Metadata Strip -->
+          <div class="pt-8 mt-4 border-t hairline grid grid-cols-3 gap-6 max-w-lg">
+            <div>
+              <p class="font-serif text-3xl text-forest">₹800</p>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-ink-muted mt-1">Cuts Starting At</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl text-forest">7 Days</p>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-ink-muted mt-1">10 AM – 9 PM</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl text-forest">100%</p>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-ink-muted mt-1">Davines & Schwarzkopf</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Composition (Inspired Directly by Blend Studioo Interior) -->
+        <div class="lg:col-span-5 relative">
+          <!-- Architectural Paper Frame -->
+          <div class="relative p-3 sm:p-4 bg-paper-card border hairline shadow-paper">
+            <!-- Fluted Forest Green Signature Backdrop Panel -->
+            <div class="fluted-forest backlit-frame relative overflow-hidden aspect-[4/5] flex flex-col justify-between p-6 sm:p-8 text-paper">
+
+              <!-- Top Editorial Index -->
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-brass-light/90 z-10">
+                <span>Est. Baner, Pune</span>
+                <span>Edition 01</span>
+              </div>
+
+              <!-- Center Studio Photo Inset + Authentic Circular Seal -->
+              <div class="relative my-auto py-4 flex flex-col items-center z-10">
+                <!-- Authentic Circular Brass Emblem matching the wall sign -->
+                <div class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-forest-deep/95 border border-brass/75 flex items-center justify-center shadow-2xl mb-6">
+                  <svg viewBox="0 0 200 200" class="w-full h-full p-2">
+                    <defs>
+                      <path id="circleTextPath" d="M 100, 100 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+                    </defs>
+                    <circle cx="100" cy="100" r="88" fill="none" stroke="#B89655" stroke-width="0.6" stroke-opacity="0.45" />
+                    <text fill="#D4BA82" font-size="9.5" letter-spacing="4.6" font-family="Plus Jakarta Sans, sans-serif" font-weight="500">
+                      <textPath href="#circleTextPath" startOffset="4%">SKIN &bull; NAILS &bull; HAIR &bull; GROOMING &bull;</textPath>
+                    </text>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                    <span class="font-serif text-2xl sm:text-[26px] leading-none tracking-[0.12em] text-brass-light uppercase">Blend</span>
+                    <span class="font-serif text-lg sm:text-xl leading-tight tracking-[0.14em] text-paper/95 uppercase mt-0.5">Studioo</span>
+                  </div>
+                </div>
+
+                <!-- Hair Artistry Feature Cutout -->
+                <div class="w-full h-44 sm:h-48 overflow-hidden border border-brass/35 bg-forest-deep relative group">
+                  <!-- Replace src with Blend Studioo's real reception / hair wave image -->
+                  <img
+                    src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=85"
+                    alt="Glossy dimensional hair waves styled at Blend Studioo Baner"
+                    class="w-full h-full object-cover editorial-img opacity-95"
+                  />
+                  <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between bg-forest-deep/80 backdrop-blur-sm px-3 py-1.5 border border-brass/25">
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-paper">Signature Balayage & Gloss</span>
+                    <span class="text-[10px] text-brass-light">Baner Studio</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Address Caption -->
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-paper/75 z-10 border-t border-brass/25 pt-3.5">
+                <span>The Ornate by Majestique</span>
+                <span>Shop No. 6</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Paper Note Card -->
+          <div class="hidden sm:flex items-center gap-3.5 absolute -left-8 bottom-10 bg-paper-card border hairline p-4 shadow-paper max-w-[235px]">
+            <div class="w-10 h-10 bg-paper-warm border hairline flex items-center justify-center shrink-0 text-forest">
+              <i data-lucide="sparkles" class="w-4 h-4 text-brass-dark"></i>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-brass-dark font-semibold">Signature Ritual</p>
+              <p class="font-serif text-base text-forest leading-tight mt-0.5">Korean Hair Spa & Scalp Therapy</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CURATED BRANDS & ETHOS MARQUEE -->
+  <div class="border-b hairline bg-paper-warm/70 py-4 overflow-hidden">
+    <div class="marquee-track text-xs uppercase tracking-[0.26em] text-forest/80 font-medium">
+      <div class="flex items-center gap-10 pr-10">
+        <span>Davines Professional</span>
+        <span class="text-brass">&diams;</span>
+        <span>Schwarzkopf Pro</span>
+        <span class="text-brass">&diams;</span>
+        <span>Beauty Garage Botanicals</span>
+        <span class="text-brass">&diams;</span>
+        <span>Korean Scalp Therapy</span>
+        <span class="text-brass">&diams;</span>
+        <span>Bespoke Consultations</span>
+        <span class="text-brass">&diams;</span>
+        <span>Wheelchair Accessible Studio</span>
+        <span class="text-brass">&diams;</span>
+      </div>
+      <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+        <span>Davines Professional</span>
+        <span class="text-brass">&diams;</span>
+        <span>Schwarzkopf Pro</span>
+        <span class="text-brass">&diams;</span>
+        <span>Beauty Garage Botanicals</span>
+        <span class="text-brass">&diams;</span>
+        <span>Korean Scalp Therapy</span>
+        <span class="text-brass">&diams;</span>
+        <span>Bespoke Consultations</span>
+        <span class="text-brass">&diams;</span>
+        <span>Wheelchair Accessible Studio</span>
+        <span class="text-brass">&diams;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHILOSOPHY SECTION -->
+  <section id="philosophy" class="py-20 lg:py-28 border-b hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 reveal">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-brass-dark font-semibold mb-3">01 / Our Philosophy</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-forest leading-[1.1]">
+            It’s not just how you look when you leave—<span class="italic text-brass-dark">it’s how you feel.</span>
+          </h2>
+          <p class="text-ink-muted mt-6 leading-relaxed font-light">
+            Blend Studioo was envisioned as a pause button in Baner. From plush quilted spa loungers and warm ambient acoustics to unhurried diagnostics before a single scissor touches your hair, every appointment is tailored around your lifestyle.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5 reveal">
+          <!-- Pillar 1 -->
+          <div class="bg-paper-card border hairline p-7 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-10 h-10 border hairline bg-paper-warm flex items-center justify-center mb-5 text-forest">
+              <i data-lucide="feather" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-forest mb-2">Natural Enhancement</h3>
+            <p class="text-sm text-ink-muted leading-relaxed font-light">
+              We elevate your natural texture, undertone, and features—never forcing trends that clash with your everyday ease.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="bg-paper-card border hairline p-7 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-10 h-10 border hairline bg-paper-warm flex items-center justify-center mb-5 text-forest">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-forest mb-2">Consultation First</h3>
+            <p class="text-sm text-ink-muted leading-relaxed font-light">
+              Every service starts with a dedicated one-on-one assessment of hair porosity, scalp health, or skin barrier needs.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="bg-paper-card border hairline p-7 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-10 h-10 border hairline bg-paper-warm flex items-center justify-center mb-5 text-forest">
+              <i data-lucide="flask-conical" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-forest mb-2">Global Formulations</h3>
+            <p class="text-sm text-ink-muted leading-relaxed font-light">
+              We strictly stock globally trusted formulations including Davines, Schwarzkopf Professional, and Beauty Garage.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="bg-paper-card border hairline p-7 shadow-paper hover:shadow-paper-hover transition-shadow">
+            <div class="w-10 h-10 border hairline bg-paper-warm flex items-center justify-center mb-5 text-forest">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-forest mb-2">Dedicated Specialists</h3>
+            <p class="text-sm text-ink-muted leading-relaxed font-light">
+              Hospital-grade tool sanitization and specialized artists for each discipline ensure calm, consistent craft every visit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SERVICE MENU SECTION (PAPER EDITORIAL LEDGER) -->
+  <section id="services" class="py-20 lg:py-28 border-b hairline bg-paper-warm/40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-brass-dark font-semibold mb-3">02 / Curated Menu</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-forest leading-tight">Crafted beauty experiences.</h2>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="service-tabs" class="inline-flex flex-wrap gap-2 bg-paper-card p-1.5 border hairline shadow-sm" role="tablist">
+          <button data-category="hair" class="service-tab active px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium transition-all bg-forest text-paper">
+            Hair
+          </button>
+          <button data-category="skin" class="service-tab px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium transition-all text-ink-muted hover:text-forest">
+            Skin
+          </button>
+          <button data-category="nails" class="service-tab px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium transition-all text-ink-muted hover:text-forest">
+            Nails
+          </button>
+          <button data-category="grooming" class="service-tab px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium transition-all text-ink-muted hover:text-forest">
+            Grooming
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Editorial Menu Card -->
+      <div class="bg-paper-card border hairline shadow-paper grid lg:grid-cols-12 overflow-hidden reveal">
+        <!-- Left Category Image & Note -->
+        <div class="lg:col-span-4 relative min-h-[300px] lg:min-h-full bg-forest overflow-hidden group">
+          <img
+            id="service-preview-img"
+            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85"
+            alt="Hair services at Blend Studioo"
+            class="w-full h-full object-cover editorial-img opacity-90 transition-opacity duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/25 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-7 text-paper">
+            <span id="service-category-eyebrow" class="text-[10px] uppercase tracking-[0.22em] text-brass-light block mb-1.5">Hair Atelier</span>
+            <h3 id="service-category-title" class="font-serif text-3xl leading-tight mb-2">Precision Cuts & Colour</h3>
+            <p id="service-category-desc" class="text-xs text-paper/80 leading-relaxed font-light">
+              Tailored silhouettes, luminous balayage, and restorative scalp therapies exclusively using Schwarzkopf & Davines.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Paper Menu Ledger -->
+        <div class="lg:col-span-8 p-6 sm:p-10 flex flex-col justify-between">
+          <div id="service-list" class="divide-y divide-forest/10">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <div class="mt-8 pt-6 border-t hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-xs text-ink-muted italic">
+              * Final quotes are confirmed during your complimentary pre-service consultation based on hair length & density.
+            </p>
+            <button onclick="openBookingModal()" class="shrink-0 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-forest hover:text-brass-dark transition-colors">
+              <span>Request Custom Consultation</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SIGNATURE RITUALS SECTION (BEYOND THE SERVICE) -->
+  <section id="rituals" class="py-20 lg:py-28 border-b hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-brass-dark font-semibold mb-3">03 / Beyond The Service</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-forest leading-tight">
+          Our four <span class="italic text-brass-dark">signature rituals</span>.
+        </h2>
+        <p class="text-ink-muted mt-4 font-light leading-relaxed">
+          Thoughtfully choreographed multi-step therapies pairing modern technique with unhurried relaxation in our reclining spa suites.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Ritual 01 -->
+        <article class="bg-paper-card border hairline flex flex-col justify-between group shadow-paper hover:shadow-paper-hover transition-all reveal">
+          <div>
+            <div class="aspect-[4/3] overflow-hidden border-b hairline bg-paper-warm relative">
+              <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=85" alt="Korean Hair Spa therapy" class="w-full h-full object-cover editorial-img" />
+              <span class="absolute top-3 left-3 bg-paper/95 border hairline px-2.5 py-1 text-[10px] tracking-[0.2em] uppercase text-forest font-medium">01</span>
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-brass-dark mb-1.5">75 Mins &middot; Scalp Wellness</p>
+              <h3 class="font-serif text-2xl text-forest mb-2.5">Korean Hair Spa</h3>
+              <p class="text-sm text-ink-muted font-light leading-relaxed">
+                Rooted in K-beauty scalp science—combining micro-mist steaming, botanical detox, acupressure massage, and deep follicular nourishment.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2">
+            <button onclick="openBookingModal('Signature Experiences', 'Korean Hair Spa')" class="w-full py-3 border hairline text-[11px] uppercase tracking-[0.16em] text-forest font-medium group-hover:bg-forest group-hover:text-paper transition-colors">
+              Book This Ritual
+            </button>
+          </div>
+        </article>
+
+        <!-- Ritual 02 -->
+        <article class="bg-paper-card border hairline flex flex-col justify-between group shadow-paper hover:shadow-paper-hover transition-all reveal">
+          <div>
+            <div class="aspect-[4/3] overflow-hidden border-b hairline bg-paper-warm relative">
+              <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=85" alt="Hydration Glow Facial" class="w-full h-full object-cover editorial-img" />
+              <span class="absolute top-3 left-3 bg-paper/95 border hairline px-2.5 py-1 text-[10px] tracking-[0.2em] uppercase text-forest font-medium">02</span>
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-brass-dark mb-1.5">60 Mins &middot; Dermal Glow</p>
+              <h3 class="font-serif text-2xl text-forest mb-2.5">Hydration Glow Facial</h3>
+              <p class="text-sm text-ink-muted font-light leading-relaxed">
+                Multi-layer dermal infusion and lymphatic sculpting designed to restore bounce, calm urban stress, and reveal glass-skin radiance.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2">
+            <button onclick="openBookingModal('Signature Experiences', 'Hydration Glow Facial')" class="w-full py-3 border hairline text-[11px] uppercase tracking-[0.16em] text-forest font-medium group-hover:bg-forest group-hover:text-paper transition-colors">
+              Book This Ritual
+            </button>
+          </div>
+        </article>
+
+        <!-- Ritual 03 -->
+        <article class="bg-paper-card border hairline flex flex-col justify-between group shadow-paper hover:shadow-paper-hover transition-all reveal">
+          <div>
+            <div class="aspect-[4/3] overflow-hidden border-b hairline bg-paper-warm relative">
+              <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=85" alt="Nail Transformation and Art" class="w-full h-full object-cover editorial-img" />
+              <span class="absolute top-3 left-3 bg-paper/95 border hairline px-2.5 py-1 text-[10px] tracking-[0.2em] uppercase text-forest font-medium">03</span>
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-brass-dark mb-1.5">90 Mins &middot; Nail Atelier</p>
+              <h3 class="font-serif text-2xl text-forest mb-2.5">Nail Transformation</h3>
+              <p class="text-sm text-ink-muted font-light leading-relaxed">
+                Complete nail restoration, Russian-inspired cuticle precision, soft-gel overlays, and custom minimalist or 3D editorial artistry.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2">
+            <button onclick="openBookingModal('Signature Experiences', 'Nail Transformation')" class="w-full py-3 border hairline text-[11px] uppercase tracking-[0.16em] text-forest font-medium group-hover:bg-forest group-hover:text-paper transition-colors">
+              Book This Ritual
+            </button>
+          </div>
+        </article>
+
+        <!-- Ritual 04 -->
+        <article class="bg-paper-card border hairline flex flex-col justify-between group shadow-paper hover:shadow-paper-hover transition-all reveal">
+          <div>
+            <div class="aspect-[4/3] overflow-hidden border-b hairline bg-paper-warm relative">
+              <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=85" alt="Occasion and Bridal Makeovers" class="w-full h-full object-cover editorial-img" />
+              <span class="absolute top-3 left-3 bg-paper/95 border hairline px-2.5 py-1 text-[10px] tracking-[0.2em] uppercase text-forest font-medium">04</span>
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-brass-dark mb-1.5">Bespoke &middot; Bridal & Events</p>
+              <h3 class="font-serif text-2xl text-forest mb-2.5">Occasion Makeovers</h3>
+              <p class="text-sm text-ink-muted font-light leading-relaxed">
+                End-to-end editorial makeup, draping, and sculptural hairstyling engineered to stay luminous under flash and celebration lights.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2">
+            <button onclick="openBookingModal('Signature Experiences', 'Occasion Makeovers')" class="w-full py-3 border hairline text-[11px] uppercase tracking-[0.16em] text-forest font-medium group-hover:bg-forest group-hover:text-paper transition-colors">
+              Book This Ritual
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE STUDIO AMBIENCE & CLIENT REVIEWS -->
+  <section id="reviews" class="py-20 lg:py-28 border-b hairline bg-paper-warm/45">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-brass-dark font-semibold mb-3">04 / Guest Notes</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-forest leading-tight">Loved across Baner & Pune.</h2>
+        </div>
+
+        <!-- Google Rating Summary Stamp -->
+        <div class="inline-flex items-center gap-5 bg-paper-card border hairline px-6 py-4 shadow-paper">
+          <div>
+            <p class="font-serif text-4xl text-forest leading-none">4.9</p>
+            <p class="text-[10px] uppercase tracking-[0.16em] text-ink-muted mt-1">Google Rating</p>
+          </div>
+          <div class="h-10 w-px bg-forest/15"></div>
+          <div>
+            <div class="flex items-center gap-0.5 text-brass mb-1">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+            </div>
+            <p class="text-xs text-ink-muted">Verified by 215+ guests</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Cards (Editorial Note Style) -->
+      <div class="grid md:grid-cols-3 gap-6 reveal">
+        <blockquote class="bg-paper-card border hairline p-8 shadow-paper flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-4xl leading-none text-brass/60">&ldquo;</span>
+              <span class="text-[10px] uppercase tracking-[0.18em] text-sage font-medium">Google Verified</span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-ink leading-relaxed font-light">
+              Recently visited Blend Studioo in Baner and had such a lovely experience! Got a manicure, pedicure &amp; hair spa done and everything was just perfect. The staff is super warm, professional and genuinely makes you feel comfortable throughout. The service, hygiene and overall vibe were amazing.
+            </p>
+          </div>
+          <footer class="mt-8 pt-4 border-t hairline flex items-center justify-between">
+            <div>
+              <p class="font-serif text-xl text-forest">Shivani Bahulikar</p>
+              <p class="text-[11px] text-ink-muted">Manicure, Pedicure &amp; Hair Spa</p>
+            </div>
+            <span class="text-brass text-xs">★★★★★</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="bg-paper-card border hairline p-8 shadow-paper flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-4xl leading-none text-brass/60">&ldquo;</span>
+              <span class="text-[10px] uppercase tracking-[0.18em] text-sage font-medium">Google Verified</span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-ink leading-relaxed font-light">
+              Finally found my favourite salon in Baner. Absolutely loved the experience—every service is thoughtfully tailored according to your actual needs rather than generic recommendations. Truly recommended if you want to pamper yourself.
+            </p>
+          </div>
+          <footer class="mt-8 pt-4 border-t hairline flex items-center justify-between">
+            <div>
+              <p class="font-serif text-xl text-forest">Muskan Bagdiya</p>
+              <p class="text-[11px] text-ink-muted">Hair &amp; Personalized Care</p>
+            </div>
+            <span class="text-brass text-xs">★★★★★</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="bg-paper-card border hairline p-8 shadow-paper flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-4xl leading-none text-brass/60">&ldquo;</span>
+              <span class="text-[10px] uppercase tracking-[0.18em] text-sage font-medium">Google Verified</span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-ink leading-relaxed font-light">
+              Exceptional team and service! Calm, spotless ambience with genuinely attentive stylists who take the time to understand your hair texture before starting. Easily stands out on Pancard Club Road.
+            </p>
+          </div>
+          <footer class="mt-8 pt-4 border-t hairline flex items-center justify-between">
+            <div>
+              <p class="font-serif text-xl text-forest">Kanchan Bhat</p>
+              <p class="text-[11px] text-ink-muted">Regular Client &middot; Baner</p>
+            </div>
+            <span class="text-brass text-xs">★★★★★</span>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="py-20 lg:py-24 border-b hairline">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+      <div class="text-center mb-12">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-brass-dark font-semibold mb-3">05 / Good To Know</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-forest">Common questions.</h2>
+      </div>
+
+      <div class="bg-paper-card border hairline divide-y divide-forest/10 shadow-paper" id="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item" data-open="true">
+          <button class="faq-trigger w-full px-6 sm:px-8 py-6 text-left flex items-center justify-between gap-4 hover:bg-paper-warm/40 transition-colors">
+            <span class="font-serif text-xl sm:text-2xl text-forest">How can I book an appointment at Blend Studioo?</span>
+            <i data-lucide="plus" class="faq-icon w-5 h-5 text-brass-dark shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-6 text-sm text-ink-muted leading-relaxed font-light">
+                You can reserve your slot directly through our online booking drawer on this page, call our toll-free desk at <strong class="font-medium text-forest">1800 4120 4472</strong>, or reach us on WhatsApp at +91 93591 92694. Walk-ins are welcome daily from 10:00 AM to 9:00 PM, though advance booking is recommended for weekends and Korean Hair Spa sessions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item" data-open="false">
+          <button class="faq-trigger w-full px-6 sm:px-8 py-6 text-left flex items-center justify-between gap-4 hover:bg-paper-warm/40 transition-colors">
+            <span class="font-serif text-xl sm:text-2xl text-forest">Which professional hair &amp; skin brands do you use?</span>
+            <i data-lucide="plus" class="faq-icon w-5 h-5 text-brass-dark shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-6 text-sm text-ink-muted leading-relaxed font-light">
+                We exclusively work with globally certified professional lines—including <strong class="font-medium text-forest">Davines</strong>, <strong class="font-medium text-forest">Schwarzkopf Professional</strong>, and <strong class="font-medium text-forest">Beauty Garage</strong>—ensuring gentle, ammonia-conscious colour and long-term scalp and skin health.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item" data-open="false">
+          <button class="faq-trigger w-full px-6 sm:px-8 py-6 text-left flex items-center justify-between gap-4 hover:bg-paper-warm/40 transition-colors">
+            <span class="font-serif text-xl sm:text-2xl text-forest">Is Blend Studioo a unisex salon with parking &amp; accessibility?</span>
+            <i data-lucide="plus" class="faq-icon w-5 h-5 text-brass-dark shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-6 text-sm text-ink-muted leading-relaxed font-light">
+                Yes. We are a luxury unisex studio serving women and men across hair, skin, nails, and grooming. Our Baner space at The Ornate by Majestique also features accessible parking, wheelchair-accessible entry, and comfortable spa seating.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item" data-open="false">
+          <button class="faq-trigger w-full px-6 sm:px-8 py-6 text-left flex items-center justify-between gap-4 hover:bg-paper-warm/40 transition-colors">
+            <span class="font-serif text-xl sm:text-2xl text-forest">How can I reschedule or cancel my booking?</span>
+            <i data-lucide="plus" class="faq-icon w-5 h-5 text-brass-dark shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-6 text-sm text-ink-muted leading-relaxed font-light">
+                Simply call or message our concierge at least 3 hours prior to your appointment time and we will happily move your booking to another convenient slot with zero rescheduling fees.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT & ARCHITECTURAL CTA SECTION -->
+  <section id="visit" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="fluted-forest border border-brass/35 text-paper p-8 sm:p-12 lg:p-16 grid lg:grid-cols-12 gap-12 items-center reveal">
+
+        <!-- Left Copy & Address -->
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-brass-light">06 / Visit The Studio</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.06] font-normal">
+            Your calmest hour in <span class="italic text-brass-light">Baner</span> awaits.
+          </h2>
+          <p class="text-paper/80 font-light max-w-lg leading-relaxed">
+            Reserve a chair online in 30 seconds or drop by our ground-floor sanctuary on Pancard Club Road for a complimentary hair or skin consultation.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-6 pt-4 border-t border-brass/25 text-sm">
+            <div class="space-y-1.5">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-brass-light">Location</p>
+              <p class="text-paper/95 leading-relaxed font-light">
+                Shop No. 6, The Ornate by Majestique,<br />
+                Pancard Club Rd, Baner Gaon,<br />
+                Baner, Pune, Maharashtra 411045
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-brass-light mb-1">Hours</p>
+                <p class="text-paper/95 font-light">Monday – Sunday: 10:00 AM – 09:00 PM</p>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-brass-light mb-1">Concierge</p>
+                <p class="text-paper/95 font-light">
+                  <a href="tel:180041204472" class="hover:text-brass-light transition-colors">1800 4120 4472</a> &middot;
+                  <a href="mailto:care@blendstudioo.com" class="hover:text-brass-light transition-colors">care@blendstudioo.com</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3.5 pt-3">
+            <button onclick="openBookingModal()" class="inline-flex items-center gap-2.5 bg-brass text-forest-deep px-7 py-4 text-xs uppercase tracking-[0.18em] font-semibold hover:bg-brass-light transition-colors">
+              <span>Book Appointment</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+            <a
+              href="https://maps.google.com/?q=Blend+Studioo,+Shop+6,+The+Ornate+by+Majestique,+Pancard+Club+Rd,+Baner,+Pune+411045"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 border border-brass/45 text-paper px-6 py-4 text-xs uppercase tracking-[0.18em] hover:bg-paper/10 transition-colors"
+            >
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-brass-light"></i>
+              <span>Get Directions</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Quick Inline Paper Card -->
+        <div class="lg:col-span-5 bg-paper text-ink p-7 sm:p-8 border border-brass/30 shadow-2xl">
+          <div class="flex items-center justify-between pb-4 mb-5 border-b hairline">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-brass-dark font-semibold">Express Concierge</p>
+              <h3 class="font-serif text-2xl text-forest mt-0.5">Quick Callback Request</h3>
+            </div>
+            <i data-lucide="sparkles" class="w-5 h-5 text-brass-dark"></i>
+          </div>
+
+          <form id="inline-booking-form" class="space-y-4">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Full Name</label>
+              <input type="text" required placeholder="Your name" class="w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest transition-colors" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Phone Number</label>
+                <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest transition-colors" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Preferred Date</label>
+                <input type="date" required class="date-input w-full bg-paper-card border hairline px-3 py-2.5 text-sm focus:outline-none focus:border-forest transition-colors" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Service Interest</label>
+              <select class="w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest transition-colors">
+                <option>Hair Cut, Colour or Styling</option>
+                <option>Korean Hair Spa (Signature)</option>
+                <option>Hydration Glow Facial / Skin</option>
+                <option>Nail Extensions &amp; Art</option>
+                <option>Men's Grooming Ritual</option>
+                <option>Bridal / Occasion Makeover</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full bg-forest text-paper py-3.5 text-xs uppercase tracking-[0.18em] font-medium hover:bg-forest-light transition-colors">
+              Request Slot Confirmation
+            </button>
+            <p id="inline-form-status" class="hidden text-xs text-forest bg-paper-warm border hairline p-3 text-center"></p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-paper-card border-t hairline pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b hairline">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-forest border border-brass/70 flex items-center justify-center">
+              <span class="font-serif text-brass-light text-base">BS</span>
+            </div>
+            <span class="font-serif text-2xl tracking-[0.06em] text-forest uppercase">Blend Studioo</span>
+          </div>
+          <p class="text-sm text-ink-muted font-light max-w-sm leading-relaxed">
+            A modern luxury unisex salon in Baner, Pune blending restorative hair care, K-beauty scalp rituals, skin therapies, nails, and refined grooming.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="https://instagram.com/iamblendstudioo" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 border hairline flex items-center justify-center text-forest hover:bg-forest hover:text-paper transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="tel:180041204472" aria-label="Call Blend Studioo" class="w-9 h-9 border hairline flex items-center justify-center text-forest hover:bg-forest hover:text-paper transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:care@blendstudioo.com" aria-label="Email Blend Studioo" class="w-9 h-9 border hairline flex items-center justify-center text-forest hover:bg-forest hover:text-paper transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-brass-dark font-semibold">Navigation</p>
+          <ul class="space-y-2 text-sm text-ink-muted font-light">
+            <li><a href="#philosophy" class="hover:text-forest transition-colors">Our Philosophy</a></li>
+            <li><a href="#services" class="hover:text-forest transition-colors">Service Menu</a></li>
+            <li><a href="#rituals" class="hover:text-forest transition-colors">Signature Rituals</a></li>
+            <li><a href="#reviews" class="hover:text-forest transition-colors">Client Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-brass-dark font-semibold">Baner Sanctuary</p>
+          <p class="text-sm text-ink-muted font-light leading-relaxed">
+            Shop No. 6, The Ornate by Majestique,<br />
+            Pancard Club Rd, Baner Gaon, Pune – 411045
+          </p>
+          <p class="text-sm text-forest font-medium pt-1">Open Daily: 10:00 AM – 09:00 PM</p>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-subtle">
+        <p>&copy; <span id="year"></span> Blend Studioo, Baner Pune. All rights reserved.</p>
+        <p class="tracking-wide">Hair &bull; Skin &bull; Nails &bull; Grooming</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPOINTMENT BOOKING MODAL (TACTILE PAPER SHEET) -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-deep/65 backdrop-blur-sm">
+    <div class="bg-paper border hairline shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto relative animate-[fadeIn_0.25s_ease-out]">
+      <!-- Modal Header -->
+      <div class="fluted-forest px-7 py-6 text-paper flex items-center justify-between border-b border-brass/30">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-brass-light">Blend Studioo &middot; Baner</p>
+          <h3 class="font-serif text-3xl mt-0.5">Reserve Your Chair</h3>
+        </div>
+        <button onclick="closeBookingModal()" aria-label="Close booking dialog" class="p-2 text-paper/80 hover:text-brass-light transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <div id="modal-form-wrapper" class="p-7">
+        <form id="modal-booking-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Your Name *</label>
+              <input id="book-name" type="text" required placeholder="e.g., Ananya Sharma" class="w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Mobile Number *</label>
+              <input id="book-phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Category *</label>
+              <select id="book-category" class="w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest">
+                <option value="Hair Services">Hair Services</option>
+                <option value="Skin Services">Skin Services</option>
+                <option value="Nail Services">Nail Services</option>
+                <option value="Grooming Services">Grooming Services</option>
+                <option value="Signature Experiences">Signature Experiences</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Specific Service</label>
+              <input id="book-service" type="text" placeholder="e.g., Korean Hair Spa" class="w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Date *</label>
+              <input id="book-date" type="date" required class="date-input w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Preferred Time *</label>
+              <select id="book-time" class="w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest">
+                <option>10:30 AM</option>
+                <option>12:00 PM</option>
+                <option>02:00 PM</option>
+                <option>04:00 PM</option>
+                <option>05:30 PM</option>
+                <option>07:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">Stylist Note (Optional)</label>
+            <textarea id="book-notes" rows="2" placeholder="Hair goals, skin sensitivities, or special event date..." class="w-full bg-paper-card border hairline px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-forest text-paper py-4 text-xs uppercase tracking-[0.18em] font-medium hover:bg-forest-light transition-colors mt-2">
+            Confirm Appointment Request
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation Receipt View -->
+      <div id="modal-success" class="hidden p-8 text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-full bg-forest text-brass-light flex items-center justify-center">
+          <i data-lucide="check" class="w-7 h-7"></i>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-brass-dark font-semibold">Appointment Slip Generated</p>
+          <h4 class="font-serif text-3xl text-forest mt-1">We look forward to welcoming you.</h4>
+        </div>
+        <div id="receipt-summary" class="bg-paper-card border hairline p-4 text-left text-xs space-y-1.5 text-ink-muted"></div>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a id="whatsapp-handoff" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-forest text-paper py-3.5 px-4 text-xs uppercase tracking-[0.15em] font-medium hover:bg-forest-light transition-colors">
+            <i data-lucide="message-square" class="w-4 h-4 text-brass-light"></i>
+            <span>Send via WhatsApp</span>
+          </a>
+          <button onclick="closeBookingModal()" class="flex-1 border hairline py-3.5 px-4 text-xs uppercase tracking-[0.15em] text-forest hover:bg-paper-warm transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE APPLICATION LOGIC -->
+  <script>
+    // 1. Curated Service Menu Data (Authentic to Blend Studioo)
+    const SERVICE_CATALOG = {
+      hair: {
+        eyebrow: 'Hair Atelier',
+        title: 'Precision Cuts & Colour',
+        desc: 'Tailored silhouettes, luminous balayage, and restorative scalp therapies exclusively using Schwarzkopf, Davines & Beauty Garage.',
+        image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85',
+        categoryLabel: 'Hair Services',
+        items: [
+          { name: 'Signature Haircut & Blowout', detail: 'Includes one-on-one consultation, wash, precision cut & signature finish', duration: '45 mins', price: 'From ₹800' },
+          { name: 'Global Colour & Dimensional Balayage', detail: 'Ammonia-conscious Schwarzkopf & Davines custom colour mapping', duration: '120–180 mins', price: 'On Consultation' },
+          { name: 'Keratin & Nanoplastia Smoothening', detail: 'Frizz control and mirror-shine restructuring tailored to Indian humidity', duration: '150 mins', price: 'On Consultation' },
+          { name: 'Korean Hair Spa & Scalp Detox', detail: 'K-beauty micro-mist infusion, deep conditioning & cranial massage', duration: '75 mins', price: 'Signature Ritual' },
+          { name: 'Event & Editorial Styling', detail: 'Soft Hollywood waves, sleek glass blowouts & intricate occasion updos', duration: '60 mins', price: 'From ₹1,200' },
+        ]
+      },
+      skin: {
+        eyebrow: 'Dermal Sanctuary',
+        title: 'Facials & Skin Rituals',
+        desc: 'Result-driven facials, hydration therapy, and smooth body care crafted for calm, luminous skin.',
+        image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85',
+        categoryLabel: 'Skin Services',
+        items: [
+          { name: 'Hydration Glow Facial', detail: 'Deep barrier hydration and soothing facial massage for radiant glass skin', duration: '60 mins', price: 'Signature Ritual' },
+          { name: 'Brightening & Detan Therapy', detail: 'Targeted botanical exfoliation to lift dullness and uneven sun exposure', duration: '45 mins', price: 'On Consultation' },
+          { name: 'Advance Full Body Polishing', detail: 'Exfoliating mineral polish and restorative moisture lock for silk-soft skin', duration: '90 mins', price: 'On Consultation' },
+          { name: 'Gentle Waxing & Threading', detail: 'Low-temperature hygienic wax rituals for face, arms, legs & full body', duration: '30–60 mins', price: 'Menu Pricing' },
+        ]
+      },
+      nails: {
+        eyebrow: 'Nail Atelier',
+        title: 'Extensions & Nail Art',
+        desc: 'Meticulous cuticle care, durable gel & acrylic enhancements, and bespoke nail artistry in a spotless lounge.',
+        image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85',
+        categoryLabel: 'Nail Services',
+        items: [
+          { name: 'Luxury Spa Manicure & Pedicure', detail: 'Aromatic soak, gentle exfoliation, cuticle refinement & relaxing massage', duration: '60 mins', price: 'Popular Choice' },
+          { name: 'Acrylic & Soft-Gel Extensions', detail: 'Sculpted natural or French extensions engineered for feather-light wear', duration: '90 mins', price: 'On Consultation' },
+          { name: 'Custom 3D & Editorial Nail Art', detail: 'Minimal chrome, cat-eye velvet, French tips, or bespoke hand-painted motifs', duration: '30–60 mins', price: 'Per Design' },
+          { name: 'Gel Polish & Acrylic Refills', detail: 'High-gloss UV gel colour refresh and seamless structural infill maintenance', duration: '45 mins', price: 'Menu Pricing' },
+        ]
+      },
+      grooming: {
+        eyebrow: 'Men’s Lounge',
+        title: 'Refined Grooming',
+        desc: 'Sharp tailoring, precision beard architecture, scalp relaxation, and fuss-free skincare designed for modern men.',
+        image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85',
+        categoryLabel: 'Grooming Services',
+        items: [
+          { name: 'Executive Precision Haircut', detail: 'Tailored fade, scissor-over-comb styling, invigorating wash & finish', duration: '40 mins', price: 'From ₹800' },
+          { name: 'Beard Sculpting & Hot Towel Shave', detail: 'Crisp cheek and neckline detailing with aromatic steam & soothing balm', duration: '30 mins', price: 'Menu Pricing' },
+          { name: 'Men’s Scalp Detox & Head Massage', detail: 'Stress-relieving Korean-inspired scalp refresh to combat buildup & fatigue', duration: '45 mins', price: 'Recommended' },
+          { name: 'Express Detan & Clean-Up', detail: 'Pore purification and instant hydration for clean, camera-ready skin', duration: '40 mins', price: 'Menu Pricing' },
+        ]
+      }
+    };
+
+    // 2. Render Selected Service Category
+    function renderServiceCategory(key) {
+      const data = SERVICE_CATALOG[key];
+      if (!data) return;
+
+      const img = document.getElementById('service-preview-img');
+      img.style.opacity = '0.35';
+      setTimeout(() => {
+        img.src = data.image;
+        img.alt = data.title + ' at Blend Studioo';
+        img.style.opacity = '0.9';
+      }, 150);
+
+      document.getElementById('service-category-eyebrow').textContent = data.eyebrow;
+      document.getElementById('service-category-title').textContent = data.title;
+      document.getElementById('service-category-desc').textContent = data.desc;
+
+      const listEl = document.getElementById('service-list');
+      listEl.innerHTML = data.items.map(item => `
+        <div class="py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+          <div class="space-y-1 max-w-xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h4 class="font-serif text-2xl text-forest group-hover:text-brass-dark transition-colors">${item.name}</h4>
+              <span class="text-[10px] uppercase tracking-[0.14em] px-2 py-0.5 bg-paper-warm border hairline text-ink-muted">${item.duration}</span>
+            </div>
+            <p class="text-sm text-ink-muted font-light leading-relaxed">${item.detail}</p>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+            <span class="text-xs font-medium tracking-wide text-forest">${item.price}</span>
+            <button
+              onclick="openBookingModal('${data.categoryLabel}', '${item.name.replace(/'/g, "\\'")}')"
+              class="text-[11px] uppercase tracking-[0.16em] text-brass-dark hover:text-forest font-semibold inline-flex items-center gap-1 transition-colors"
+            >
+              <span>Select</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // 3. Service Tab Switching
+    document.querySelectorAll('.service-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.service-tab').forEach(t => {
+          t.classList.remove('bg-forest', 'text-paper', 'active');
+          t.classList.add('text-ink-muted');
+        });
+        btn.classList.add('bg-forest', 'text-paper', 'active');
+        btn.classList.remove('text-ink-muted');
+        renderServiceCategory(btn.dataset.category);
+      });
+    });
+
+    // 4. FAQ Accordion Logic
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const parent = trigger.closest('.faq-item');
+        const isOpen = parent.getAttribute('data-open') === 'true';
+        document.querySelectorAll('.faq-item').forEach(item => item.setAttribute('data-open', 'false'));
+        if (!isOpen) parent.setAttribute('data-open', 'true');
+      });
+    });
+
+    // 5. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 6. Booking Modal Controls + WhatsApp Handoff
+    const modal = document.getElementById('booking-modal');
+    const modalFormWrapper = document.getElementById('modal-form-wrapper');
+    const modalSuccess = document.getElementById('modal-success');
+
+    function openBookingModal(category = 'Hair Services', serviceName = '') {
+      modalFormWrapper.classList.remove('hidden');
+      modalSuccess.classList.add('hidden');
+      document.getElementById('book-category').value = category;
+      document.getElementById('book-service').value = serviceName;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      mobileMenu.classList.add('hidden');
+      lucide.createIcons();
+    }
+
+    function closeBookingModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeBookingModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeBookingModal();
+    });
+
+    // Handle Modal Booking Submission
+    document.getElementById('modal-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('book-name').value.trim();
+      const phone = document.getElementById('book-phone').value.trim();
+      const category = document.getElementById('book-category').value;
+      const service = document.getElementById('book-service').value.trim() || category;
+      const date = document.getElementById('book-date').value;
+      const time = document.getElementById('book-time').value;
+      const notes = document.getElementById('book-notes').value.trim();
+
+      document.getElementById('receipt-summary').innerHTML = `
+        <p><strong class="text-forest">Guest:</strong> ${name} (${phone})</p>
+        <p><strong class="text-forest">Experience:</strong> ${service}</p>
+        <p><strong class="text-forest">Preferred Slot:</strong> ${date} at ${time}</p>
+        ${notes ? `<p><strong class="text-forest">Note:</strong> ${notes}</p>` : ''}
+      `;
+
+      const waText = encodeURIComponent(
+        `Hello Blend Studioo! I'd like to book an appointment:\n• Name: ${name}\n• Phone: ${phone}\n• Service: ${service}\n• Date & Time: ${date} at ${time}${notes ? `\n• Notes: ${notes}` : ''}`
+      );
+      document.getElementById('whatsapp-handoff').href = `https://wa.me/919359192694?text=${waText}`;
+
+      modalFormWrapper.classList.add('hidden');
+      modalSuccess.classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    // Handle Inline Express Form
+    document.getElementById('inline-booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('inline-form-status');
+      status.textContent = 'Thank you — our Baner concierge has received your request and will call shortly to confirm.';
+      status.classList.remove('hidden');
+      e.target.reset();
+      setDefaultDates();
+    });
+
+    // 7. Scroll Progress Hairline & IntersectionObserver Reveals
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = `${scrolled}%`;
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 8. Set Min Date to Today & Initialize App
+    function setDefaultDates() {
+      const today = new Date().toISOString().split('T')[0];
+      document.querySelectorAll('.date-input').forEach(input => {
+        input.min = today;
+        if (!input.value) input.value = today;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      setDefaultDates();
+      renderServiceCategory('hair');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
